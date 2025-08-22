@@ -1,11 +1,20 @@
+import { useState } from "react";
+
 export function TwitterFollowCard({
-  username,
-  name,
-  isFollowing,
+  username = "unknown",
+  children,
   formatUsername,
 }) {
-  console.log("🚀 ~ TwitterFollowCard ~ isFollowing:", isFollowing);
+  const [isFollowing, setIsFollowing] = useState(false);
+  const handleClick = () => {
+    setIsFollowing(!isFollowing);
+  };
+
   const imgSrc = `https://unavatar.io/${username}`;
+  const text = isFollowing ? "Siguiendo" : "Seguir";
+  const buttonClassName = isFollowing
+    ? "tw-followCard-button is-following"
+    : "tw-followCard-button";
 
   return (
     <article className="tw-followCard">
@@ -16,16 +25,16 @@ export function TwitterFollowCard({
           src={imgSrc}
         />
         <div className="tw-followCard-info">
-          <strong>
-            {name}
-            <span className="stw-followCard-username">
-              👋{formatUsername(username)}
-            </span>
-          </strong>
+          <strong>{children}</strong>
+          <span className="stw-followCard-username">
+            👋{formatUsername(username)}
+          </span>
         </div>
       </header>
       <aside>
-        <button className="tw-followCard-button">Seguir</button>
+        <button className={buttonClassName} onClick={handleClick}>
+          {text}
+        </button>
       </aside>
     </article>
   );

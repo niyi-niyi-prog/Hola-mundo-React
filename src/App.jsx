@@ -5,27 +5,17 @@ export function App() {
   const formatUsername = (username) => `@${username}`;
   return (
     <section className="App">
-      <TwitterFollowCard
-        username="midudev"
-        name="Miguel Duran"
-        isFollowing={true}
-        formatUsername={formatUsername}
-      />
-      ;
-      <TwitterFollowCard
-        username="oheralb"
-        name="Pablo Hernandez"
-        isFollowing={false}
-        formatUsername={formatUsername}
-      />
-      ;
-      <TwitterFollowCard
-        username="vxnder"
-        name="vandher"
-        isFollowing
-        formatUsername={formatUsername}
-      />
-      ;
+      <TwitterFollowCard username="midudev" formatUsername={formatUsername}>
+        Miguel Duran
+      </TwitterFollowCard>
+
+      <TwitterFollowCard username="oheralb" formatUsername={formatUsername}>
+        Pablo Hernandez
+      </TwitterFollowCard>
+
+      <TwitterFollowCard isFollowing formatUsername={formatUsername}>
+        vandher
+      </TwitterFollowCard>
     </section>
   );
 }

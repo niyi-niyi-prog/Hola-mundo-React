@@ -33,6 +33,23 @@
   border-radius: 999px;
   padding: 6px 16px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.tw-followCard-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transition: 0.3s ease background-color;
+}
+
+.tw-followCard-button.is-following {
+  background: #1da1f2;
+  color: #fff;
+  border: 1px solid #1da1f2;
+}
+
+.tw-followCard-button.is-following:hover {
+  background: #1a8cd8;
+  transition: 0.3s ease background-color;
 }
 
 body {
